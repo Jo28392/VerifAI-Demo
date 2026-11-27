@@ -41,7 +41,7 @@ node scripts/copy-vendor.mjs
 node scripts/download-model.mjs
 ```
 
-Después carga la carpeta `verifai-demo` con **Cargar descomprimida**, como en la instalación recomendada. Si prefieres no usar los scripts, también puedes descargar `model_quantized.onnx` desde Releases y colocarlo en `verifai-demo/models/Xenova/distilbert-base-multilingual-cased-sentiments-student/onnx/`, junto con los archivos de configuración del modelo.
+Después carga la carpeta `verifai-demo` con **Cargar descomprimida**, como en la instalación recomendada. 
 
 ## Estructura del repositorio
 
