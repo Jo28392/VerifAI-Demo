@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerifAI</title>
+  <style>
+    :root { --tx:#1f2933; --mut:#52606d; --line:#e4e7eb; --azul:#2457d6; }
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 16px; color: var(--tx); }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 14px; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+    .sub { font-size: 12px; color: var(--mut); margin: 2px 0 12px; }
+    button { width: 100%; padding: 11px; font-size: 14px; border: 0; border-radius: 6px;
+        background: var(--azul); color: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #estado { margin-top: 12px; font-size: 13px; color: var(--mut); }
+    #pagina { font-size: 12px; color: var(--mut); margin-bottom: 8px; }
+    #nivel { font-size: 20px; font-weight: 700; }
+    .barra { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 8px 0; }
+    #relleno { height: 100%; width: 0; transition: width .3s; }
+    #frase { margin: 4px 0 0; font-size: 14px; }
+    ul { padding-left: 18px; margin: 6px 0; font-size: 13px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--azul); }
+    .aviso { font-size: 11px; color: var(--mut); margin-top: 20px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+    .img-item { display: flex; gap: 10px; margin: 10px 0; padding: 8px;
+            border: 1px solid var(--line); border-radius: 6px; }
+    .img-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; flex: none; }
+    .img-item p { margin: 0 0 4px; font-size: 12px; }
+    .alerta { color: #b42318; }
+    .nota-item { color: var(--mut); }
+    button.secundario { background: transparent; color: var(--azul);
+                    border: 1px solid var(--azul); margin-top: 8px; }
+
+    .oracion { border-left: 4px solid var(--line); background: #f8f9fb;
+        padding: 6px 8px; margin: 8px 0; font-size: 13px; border-radius: 0 4px 4px 0; }
+    .oracion.alta  { border-left-color: #e03131; }
+    .oracion.media { border-left-color: #f59f00; }
+    .oracion small { display: block; margin-top: 4px; color: var(--mut); font-size: 11px; }
+
+    
+    .oracion.clic { cursor: pointer; }
+  .oracion.clic:hover { background: #eef2fb; }
+  </style>
+</head>
+<body>
+  <h1>VerifAI</h1>
+  <p class="sub">Análisis local: el texto no sale de tu navegador.</p>
+  <button id="analizar">Analizar esta página</button>
+  <p id="estado">Abre una noticia y pulsa «Analizar».</p>
+
+  <section id="resultado" hidden>
+    <p id="pagina"></p>
+
+    <h2>Texto</h2>
+    <div id="nivel"></div>
+    <div class="barra"><div id="relleno"></div></div>
+    <p id="frase"></p>
+    <ul id="senales"></ul>
+
+    
+    <h2>Oraciones destacadas</h2> 
+<p id="oraciones-info" style="font-size:13px"></p>
+<div id="lista-oraciones"></div>
+
+<button id="quitar-resaltado" class="secundario" type="button">Quitar resaltado de la página</button>
+
+
+
+    <h2>Imágenes</h2>
+    <p id="imagenes" style="font-size:13px"></p>
+    <div id="lista-imagenes"></div>
+    <button id="borrar-historial" class="secundario" type="button">Borrar historial de imágenes</button>
+
+    <h2>Para contrastar</h2>
+    <ul id="enlaces"></ul>
+  </section>
+
+  <p class="aviso">Resultado orientativo: no es un veredicto de veracidad.</p>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

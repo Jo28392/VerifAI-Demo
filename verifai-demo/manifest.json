@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "VerifAI (demo)",
+  "version": "0.4.0",
+  "description": "Detecta señales de sesgo y sensacionalismo en artículos en español.",
+  "permissions": ["scripting", "sidePanel","storage","offscreen"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Abrir VerifAI" },
+  "side_panel": { "default_path": "sidepanel.html" }
+
+}
